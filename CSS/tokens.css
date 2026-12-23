@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Password Fort — design tokens
+   Warm stone + ember. Neutrals are tinted toward the brand hue so surfaces
+   read as authored rather than as default gray.
+   ========================================================================== */
+
+:root {
+  /* --- type families --------------------------------------------------- */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono",
+    "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* --- type scale ------------------------------------------------------ */
+  --text-3xs: 0.6875rem;
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --leading-tight: 1.18;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+
+  --tracking-tight: -0.014em;
+  --tracking-wide: 0.08em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* --- space (4px base) ------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+
+  /* --- radii ----------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* --- motion ---------------------------------------------------------- */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 300ms;
+  --dur-4: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* --- layout ---------------------------------------------------------- */
+  --rail-w: 248px;
+  --rail-w-compact: 72px;
+  --list-w: 380px;
+  --topbar-h: 60px;
+  --tabbar-h: 60px;
+
+  /* --- z-index --------------------------------------------------------- */
+  --z-rail: 20;
+  --z-topbar: 30;
+  --z-overlay: 70;
+  --z-palette: 80;
+  --z-toast: 90;
+
+  /* --- density --------------------------------------------------------- */
+  --row-pad-y: 0.6875rem;
+  --field-h: 2.5rem;
+
+  /* --- control metrics -------------------------------------------------- */
+  --hit: 44px;
+  --focus-ring-w: 2px;
+  --focus-ring-offset: 2px;
+}
+
+:root[data-density="compact"] {
+  --row-pad-y: 0.4375rem;
+  --field-h: 2.125rem;
+  --space-6: 1.25rem;
+}
+
+/* ==========================================================================
+   Light theme
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: oklch(0.968 0.006 72);
+  --surface: oklch(0.994 0.003 75);
+  --surface-raised: oklch(0.998 0.002 75);
+  --surface-overlay: oklch(0.998 0.002 75);
+  --sunken: oklch(0.945 0.007 70);
+  --sunken-strong: oklch(0.915 0.009 68);
+  --rail-bg: oklch(0.945 0.008 68);
+  --rail-active: oklch(0.905 0.014 62);
+
+  --border: oklch(0.898 0.008 66);
+  --border-strong: oklch(0.828 0.011 64);
+  --border-faint: oklch(0.93 0.006 68);
+
+  --text: oklch(0.232 0.013 52);
+  --text-soft: oklch(0.36 0.014 52);
+  --text-muted: oklch(0.495 0.015 54);
+  --text-faint: oklch(0.605 0.013 56);
+  --text-inverse: oklch(0.985 0.004 75);
+
+  --accent: oklch(0.523 0.168 41);
+  --accent-hover: oklch(0.478 0.158 39);
+  --accent-active: oklch(0.44 0.148 38);
+  --accent-contrast: oklch(0.995 0.003 75);
+  --accent-soft: oklch(0.938 0.033 55);
+  --accent-soft-hover: oklch(0.912 0.045 55);
+  --accent-line: oklch(0.845 0.075 50);
+  --accent-text: oklch(0.455 0.155 39);
+
+  --success: oklch(0.508 0.108 155);
+  --success-soft: oklch(0.938 0.035 155);
+  --success-text: oklch(0.41 0.095 155);
+  --warn: oklch(0.618 0.128 72);
+  --warn-soft: oklch(0.949 0.045 80);
+  --warn-text: oklch(0.47 0.105 65);
+  --danger: oklch(0.523 0.185 27);
+  --danger-hover: oklch(0.47 0.175 27);
+  --danger-soft: oklch(0.945 0.032 28);
+  --danger-text: oklch(0.455 0.17 27);
+
+  --focus-ring: oklch(0.523 0.168 41 / 0.85);
+  --selection: oklch(0.89 0.06 55);
+
+  --shadow-xs: 0 1px 2px oklch(0.35 0.03 60 / 0.06);
+  --shadow-sm: 0 1px 2px oklch(0.35 0.03 60 / 0.07), 0 2px 6px oklch(0.35 0.03 60 / 0.05);
+  --shadow-md: 0 2px 4px oklch(0.35 0.03 60 / 0.06), 0 8px 20px -4px oklch(0.35 0.03 60 / 0.12);
+  --shadow-lg: 0 4px 8px oklch(0.35 0.03 60 / 0.06), 0 20px 48px -8px oklch(0.35 0.03 60 / 0.18);
+  --shadow-inset: inset 0 1px 2px oklch(0.45 0.02 60 / 0.07);
+
+  --plate-bg: oklch(0.945 0.008 68);
+  --plate-border: oklch(0.895 0.009 66);
+  --plank-bg: oklch(0.955 0.008 70);
+  --scrim: oklch(0.24 0.02 55 / 0.34);
+
+  --avatar-tint-l: 0.93;
+  --avatar-tint-c: 0.032;
+}
+
+/* ==========================================================================
+   Dark theme — authored, not inverted
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: oklch(0.168 0.010 58);
+  --surface: oklch(0.209 0.012 58);
+  --surface-raised: oklch(0.245 0.014 58);
+  --surface-overlay: oklch(0.238 0.014 58);
+  --sunken: oklch(0.148 0.009 58);
+  --sunken-strong: oklch(0.128 0.008 58);
+  --rail-bg: oklch(0.144 0.009 58);
+  --rail-active: oklch(0.253 0.022 52);
+
+  --border: oklch(0.298 0.013 58);
+  --border-strong: oklch(0.392 0.017 56);
+  --border-faint: oklch(0.258 0.011 58);
+
+  --text: oklch(0.944 0.007 72);
+  --text-soft: oklch(0.868 0.010 70);
+  --text-muted: oklch(0.722 0.012 64);
+  --text-faint: oklch(0.596 0.012 62);
+  --text-inverse: oklch(0.16 0.014 55);
+
+  --accent: oklch(0.716 0.152 50);
+  --accent-hover: oklch(0.766 0.148 52);
+  --accent-active: oklch(0.68 0.148 48);
+  --accent-contrast: oklch(0.175 0.022 48);
+  --accent-soft: oklch(0.312 0.052 48);
+  --accent-soft-hover: oklch(0.352 0.062 48);
+  --accent-line: oklch(0.43 0.09 48);
+  --accent-text: oklch(0.812 0.112 58);
+
+  --success: oklch(0.745 0.136 158);
+  --success-soft: oklch(0.288 0.042 158);
+  --success-text: oklch(0.822 0.114 158);
+  --warn: oklch(0.804 0.126 80);
+  --warn-soft: oklch(0.308 0.048 74);
+  --warn-text: oklch(0.862 0.104 82);
+  --danger: oklch(0.672 0.176 28);
+  --danger-hover: oklch(0.716 0.168 28);
+  --danger-soft: oklch(0.302 0.062 28);
+  --danger-text: oklch(0.788 0.128 28);
+
+  --focus-ring: oklch(0.796 0.132 54 / 0.9);
+  --selection: oklch(0.38 0.075 48);
+
+  --shadow-xs: 0 1px 2px oklch(0.06 0.01 55 / 0.4);
+  --shadow-sm: 0 1px 2px oklch(0.06 0.01 55 / 0.45), 0 2px 6px oklch(0.06 0.01 55 / 0.3);
+  --shadow-md: 0 2px 6px oklch(0.06 0.01 55 / 0.4), 0 10px 26px -4px oklch(0.06 0.01 55 / 0.55);
+  --shadow-lg: 0 4px 10px oklch(0.06 0.01 55 / 0.45), 0 24px 60px -10px oklch(0.05 0.01 55 / 0.7);
+  --shadow-inset: inset 0 1px 2px oklch(0.06 0.01 55 / 0.5);
+
+  --plate-bg: oklch(0.132 0.008 58);
+  --plate-border: oklch(0.268 0.012 58);
+  --plank-bg: oklch(0.19 0.011 58);
+  --scrim: oklch(0.08 0.008 55 / 0.66);
+
+  --avatar-tint-l: 0.33;
+  --avatar-tint-c: 0.05;
+}
+
+/* ==========================================================================
+   Motion preference — respects both the OS and the in-app control
+   ========================================================================== */
+
+:root[data-motion="reduced"] {
+  --dur-1: 1ms;
+  --dur-2: 1ms;
+  --dur-3: 1ms;
+  --dur-4: 1ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+    --dur-4: 1ms;
+  }
+}

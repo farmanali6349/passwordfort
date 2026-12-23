@@ -1,3 +1,191 @@
 # Password Fort
-A webapp to generate and save strong passwords and also allow you to check the strength of the passwords.
-[Link](https://passwordport.netlify.app/)
+
+A local-first password vault that runs entirely in your browser. Entries are
+encrypted with AES-256-GCM before they touch disk, and nothing is ever sent to a
+server. No account, no sync, no analytics, no third-party requests.
+
+**Storage: local only · Encryption: AES-256-GCM · Runtime dependencies: none**
+
+---
+
+## What it does
+
+**Vault**
+- Add, edit, duplicate and delete entries with a title, username, password,
+  website, notes, folder, tags and a favorite flag.
+- Search across every field, filter by favorites or folder, and sort by updated,
+  created, title or password age.
+- Copy any field with a clipboard that wipes itself after a delay you choose.
+- Reveal a password on demand; it re-masks itself after 30 seconds.
+- Per-entry password history keeps the last five values.
+
+**Generator**
+- **Random**: 4–128 characters, per-class toggles, a custom symbol set, an
+  exclude list, lookalike filtering, "at least one of each", no-repeats and
+  no-sequences rules.
+- **Passphrase**: 3–12 words from the EFF short list (1,296 words), your choice
+  of separator, capitalization, and number or symbol suffixes.
+- **PIN**: 3–12 digits with repeat and sequence avoidance.
+- Live entropy readout in bits, and a session-only history of what you generated.
+
+**Security**
+- Master password → PBKDF2-SHA256 (600,000 iterations) → AES-GCM key that wraps
+  a random 32-byte vault key.
+- Changing the master password only re-wraps that key. Entry data is never
+  re-encrypted, so the operation cannot corrupt or leak anything.
+- Optional PIN quick-unlock, valid only after one master-password unlock per
+  browser session, with attempt backoff.
+- A printable recovery key for the day you forget the master password.
+- Auto-lock on idle, optional lock when the tab is hidden, and a clipboard wipe
+  on lock.
+
+**Import and export**
+- Encrypted `.pwf` backups with their own password, plus plaintext JSON and CSV.
+- Import from Password Fort backups, or CSV exports from Chrome / Edge / Brave,
+  Bitwarden, 1Password and LastPass.
+- **Paste** a JSON array, a JSON object or two-column CSV straight into the app
+  instead of creating a file first — the pasted result can be copied back out or
+  exported as `.json` without importing it at all.
+- **Copy JSON to clipboard** exports the whole vault as text for pasting into
+  another tool, with an automatic clipboard wipe.
+- Every import is previewed first: new, duplicate and repeat counts, then you
+  choose to skip, overwrite or keep both.
+
+**Interface**
+- Dark and light themes, with a system-following default.
+- Comfortable and compact density, reduced-motion mode.
+- Command palette (`Ctrl`/`⌘` + `K`), full keyboard navigation, focus trap in
+  every overlay, and a shortcut sheet on `?`.
+- Responsive from 320px to ultrawide; installable as an offline app.
+
+---
+
+## Running it
+
+The app uses ES modules and the Web Crypto API, both of which browsers restrict
+on `file://` URLs. **It must be served over HTTP**, even locally.
+
+```bash
+npm start          # http://localhost:4173
+```
+
+Open the URL, create a master password, and save the recovery key it shows you.
+
+> Opening `index.html` by double-clicking it will not work. The boot screen will
+> tell you so after six seconds rather than spinning forever.
+
+### Deploying
+
+There is no build step. Publish the directory as static files and you are done.
+
+- **Netlify**: drag the folder into the dashboard, or point it at the repo with
+  no build command and `/` as the publish directory.
+- **GitHub Pages**: push to a branch and enable Pages. Every path is relative,
+  so it works from a subdirectory.
+- **Any static host**: copy the files.
+
+---
+
+## Tests
+
+```bash
+npm test           # 105 tests
+npm run check      # static analysis, no build required
+```
+
+`npm test` covers the crypto round-trip (wrong password, tampering, re-wrapping),
+generator constraints, the CSV and backup parsers, the store lifecycle, every
+view's render path, real button clicks, and a full boot simulation that reads
+`index.html` and starts the app the way a browser does.
+
+`npm run check` verifies that imports, icon names, CSS classes and custom
+properties all resolve, that nothing is unused, and that there are no import
+cycles.
+
+---
+
+## How the encryption works
+
+```
+master password ──PBKDF2-SHA256(600k)──► KEK
+                                          │
+                    32 random bytes ──► vault key
+                                          │
+                              ┌───────────┴───────────┐
+                              ▼                       ▼
+                    wrapped by KEK            AES-GCM over entries
+                       (stored)                    (stored)
+```
+
+- The vault key is generated by the browser's CSPRNG and never derived from
+  anything you type, so the same password never produces the same key twice.
+- A wrong password fails the GCM authentication tag during unwrap. There is no
+  separate verifier blob to attack.
+- Every save uses a fresh 12-byte IV.
+- The PIN and the recovery key each wrap that same vault key with their own
+  salt, so any of the three can open the vault without re-encrypting anything.
+
+### What it does not protect against
+
+This is a local vault, not a defence against a compromised machine.
+
+- Malware or a malicious browser extension running as you.
+- Someone who already knows your master password.
+- A browser profile copied while the vault is unlocked.
+
+If that matters for your use case, use a hardware-backed password manager.
+
+### Recovering a vault
+
+If you forget the master password, the recovery key is the only way in. If you
+lose both, the data is unrecoverable: there is no server holding a copy and no
+reset flow. That is the trade-off of not having an account.
+
+---
+
+## Project layout
+
+```
+index.html              app shell, CSP, boot markup
+manifest.webmanifest    PWA metadata
+sw.js                   offline cache
+CSS/                    tokens, base, components, app shell, screens
+JS/boot.js              entry point
+JS/main.js              app controller: gate, router, chrome
+JS/core/                crypto, store, generator, wordlist, transfer, format
+JS/ui/                  dom helpers, icons, toast, overlays, clipboard, palette
+JS/views/               onboarding, lock, vault, entry editor, generator,
+                        transfer, settings, dialogs
+tests/                  unit, integration, interaction and boot tests
+scripts/                static checks and the dev server
+```
+
+No runtime dependencies. `npm install` is not required to run the app.
+
+---
+
+## Keyboard shortcuts
+
+| Keys | Action |
+|---|---|
+| `Ctrl`/`⌘` `K` | Command palette |
+| `N` | New entry |
+| `G` | Generator |
+| `V` | Vault |
+| `T` | Import & export |
+| `,` | Settings |
+| `/` | Focus search |
+| `J` / `K` | Next / previous entry |
+| `L` | Lock the vault |
+| `R` | Regenerate (generator page) |
+| `?` | Shortcut sheet |
+| `Esc` | Close the top layer |
+
+---
+
+## Credits
+
+Original concept and design by
+[Farman Ali](https://www.linkedin.com/in/farmanali6349/).
+
+Wordlist: [EFF short wordlist, 2nd edition](https://www.eff.org/dice) (CC0).

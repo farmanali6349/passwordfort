@@ -1,0 +1,26 @@
+{
+  "name": "Password Fort — local password vault",
+  "short_name": "Password Fort",
+  "description": "A local-first encrypted password vault. Everything is encrypted in your browser and never leaves the device.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1815",
+  "theme_color": "#1b1815",
+  "categories": ["productivity", "security", "utilities"],
+  "icons": [
+    {
+      "src": "RESOURCES/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "RESOURCES/logo-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

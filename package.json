@@ -1,0 +1,16 @@
+{
+  "name": "passwordfort",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first encrypted password vault that runs entirely in your browser.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "check": "node scripts/check-imports.js && node scripts/check-icons.js && node scripts/check-styles.js && node scripts/check-unused.js && node scripts/check-cycles.js && node scripts/check-css.js",
+    "check:served": "node scripts/check-served.js",
+    "verify": "npm run check && npm test"
+  },
+  "keywords": ["password-manager", "vault", "encryption", "offline"],
+  "license": "MIT"
+}
